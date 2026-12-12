@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>ATELIER CHART PRO</title>
   <style>
     :root {
@@ -133,7 +133,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       background: #fff;
-      touch-action: none;
+      touch-action: manipulation;
       display: block;
     }
     .client-item {
@@ -469,6 +469,7 @@
       };
     }
     canvas.addEventListener("pointerdown", e => {
+      if (e.pointerType === "touch" && !e.isPrimary) return;
       pushHistory();
       drawing = true;
       const p = canvasPos(e);
@@ -476,7 +477,7 @@
       ctx.moveTo(p.x, p.y);
     });
     canvas.addEventListener("pointermove", e => {
-      if (!drawing) return;
+      if (e.pointerType === "touch" && !e.isPrimary) return;
       const p = canvasPos(e);
       ctx.lineWidth = tool === "eraser" ? 18 : 3;
       ctx.lineCap = "round";
